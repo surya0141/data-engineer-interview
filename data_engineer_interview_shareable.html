@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Engineer Interview Prep – Shareable Guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            margin: 0;
+            padding: 0;
+            color: #0f172a;
+        }
+        .wrapper {
+            max-width: 920px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 50px rgba(2,6,23,0.08);
+        }
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.4rem;
+        }
+        .tagline {
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+        .card {
+            border-left: 5px solid #6366f1;
+            background: #f9fafb;
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+        .q {
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 6px;
+        }
+        .a {
+            margin-top: 6px;
+        }
+        .highlight {
+            background: #eef2ff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        @media (max-width: 640px) {
+            .wrapper {
+                margin: 16px;
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Senior / Lead Data Engineer – Interview Prep</h1>
+        <p class="tagline">
+            A clean, shareable interview Q&A guide you can send to friends or use for mock interviews.
+        </p>
+
+        <div class="card">
+            <div class="q">1. How do you design a scalable data lake architecture?</div>
+            <div class="a">
+                I usually design a layered data lake using Bronze, Silver, and Gold zones.
+                Raw data lands in the Bronze layer with minimal transformation. In the Silver layer,
+                I apply cleansing, deduplication, and schema enforcement. The Gold layer contains
+                business-ready aggregates optimized for analytics and reporting.
+                <div class="highlight">
+                    Tools: S3 / ADLS, Databricks or Spark, Delta Lake, Glue / Unity Catalog
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="q">2. How do you ensure data quality in large-scale pipelines?</div>
+            <div class="a">
+                I enforce schema validation, null checks, and business rule validations early in the pipeline.
+                I also add data quality metrics like row counts, freshness, and anomaly detection.
+                Failures trigger alerts and block bad data from reaching downstream consumers.
+                <div class="highlight">
+                    Example: Great Expectations, Deequ, custom PySpark validation frameworks
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="q">3. Explain how you optimize Spark jobs.</div>
+            <div class="a">
+                I optimize Spark jobs by tuning partition sizes, avoiding data skew,
+                selecting the right join strategies, caching only when needed,
+                and using efficient file formats like Parquet or Delta.
+                I also monitor Spark UI to identify bottlenecks.
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="q">4. How do you handle schema evolution?</div>
+            <div class="a">
+                I use schema-on-read where possible and enable schema evolution in Delta or Iceberg tables.
+                Backward-compatible changes are handled automatically, while breaking changes
+                are versioned and communicated to downstream teams.
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="q">5. How do you approach cloud cost optimization?</div>
+            <div class="a">
+                I optimize costs by right-sizing clusters, using autoscaling,
+                shutting down idle resources, and leveraging spot instances where appropriate.
+                I also track cost per pipeline and per dataset to identify inefficiencies.
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="q">6. How do you support analytics and BI teams?</div>
+            <div class="a">
+                I expose clean, well-documented datasets in the Gold layer,
+                optimize tables for BI tools, and work closely with analysts
+                to ensure query performance and semantic clarity.
+            </div>
+        </div>
+
+        <div class="footer">
+            Tip: Upload this file to GitHub Pages, Netlify, Vercel, or an S3 static website and share the public link.
+        </div>
+    </div>
+</body>
+</html>
